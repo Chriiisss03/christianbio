@@ -1,0 +1,461 @@
+:root {
+  --bg: #0b0d14;
+  --ink: #eff2ff;
+  --muted: #a7aec5;
+  --card: rgba(16, 19, 31, 0.68);
+  --stroke: rgba(173, 186, 255, 0.2);
+  --accent: #5ca9ff;
+  --accent-strong: #57d3ff;
+  --ok: #2f9e44;
+  --idle: #d8a903;
+  --dnd: #d9480f;
+  --off: #868e96;
+  --shadow: 0 30px 75px rgba(5, 8, 20, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background-image: linear-gradient(180deg, rgba(12, 13, 26, 0.72) 0%, rgba(10, 14, 30, 0.68) 50%, rgba(8, 10, 20, 0.85) 100%),
+    url("assets/bg.gif");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb {
+  position: absolute;
+  width: 38rem;
+  height: 38rem;
+  border-radius: 999px;
+  filter: blur(50px);
+  opacity: 0.2;
+  animation: float 13s ease-in-out infinite;
+}
+
+.orb-a {
+  top: -9rem;
+  left: -7rem;
+  background: radial-gradient(circle at 30% 30%, #ffd59f, #e59a52 70%);
+}
+
+.orb-b {
+  bottom: -11rem;
+  right: -9rem;
+  animation-delay: -4s;
+  background: radial-gradient(circle at 65% 40%, #ffc9a4, #da7841 72%);
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(157, 167, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(157, 167, 255, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at center, black 22%, transparent 88%);
+}
+
+.enter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 14, 20, 0.84);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.enter-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.enter-message {
+  color: #b5bdd6;
+  font-size: clamp(1rem, 2vw, 1.95rem);
+  letter-spacing: 0.02em;
+}
+
+.enter-cursor {
+  animation: blink 0.9s infinite;
+}
+
+.page {
+  width: min(680px, calc(100% - 1.4rem));
+  margin: 5.5rem auto 1.2rem;
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: 1fr;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.page.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.profile-card,
+.panel {
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  padding: 1.1rem;
+  box-shadow: var(--shadow);
+}
+
+.profile-card {
+  display: grid;
+  gap: 0.95rem;
+  align-content: start;
+}
+
+.identity-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.identity-text {
+  display: grid;
+  gap: 0.28rem;
+}
+
+.location {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.discord-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.avatar {
+  width: 86px;
+  height: 86px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2px solid rgba(33, 27, 22, 0.17);
+}
+
+.eyebrow {
+  letter-spacing: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+#display-name {
+  font-size: clamp(1.9rem, 3vw, 2.3rem);
+  line-height: 1;
+}
+
+.terminal-box {
+  margin-top: 0.2rem;
+  border: 1px solid rgba(96, 110, 190, 0.36);
+  border-radius: 14px;
+  padding: 0.82rem 0.95rem;
+  background: rgba(9, 12, 19, 0.9);
+}
+
+.terminal-head {
+  color: #41ff7a;
+  font-family: "Courier New", monospace;
+  font-size: 0.82rem;
+}
+
+.typed-line {
+  margin-top: 0.52rem;
+  font-weight: 600;
+  min-height: 2.8rem;
+  color: #59a8ff;
+  font-family: "Courier New", monospace;
+  line-height: 1.34;
+}
+
+.typed-cursor {
+  animation: blink 0.85s infinite;
+}
+
+.bio {
+  color: #d5daed;
+  line-height: 1.5;
+}
+
+.view-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  padding: 0.4rem 0.72rem;
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  background: rgba(15, 19, 30, 0.7);
+  color: #d2d8ef;
+  font-weight: 700;
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 15;
+  backdrop-filter: blur(4px);
+}
+
+.eye {
+  opacity: 0.52;
+  filter: saturate(70%);
+}
+
+.music-controls {
+  position: fixed;
+  top: 3.8rem;
+  left: 1rem;
+  z-index: 16;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.62rem;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: rgba(14, 17, 29, 0.72);
+  backdrop-filter: blur(4px);
+  color: var(--muted);
+}
+
+.back-intro-button {
+  position: fixed;
+  top: 7rem;
+  left: 1rem;
+  z-index: 16;
+  width: 46px;
+  height: 46px;
+  border: 2px solid #f4f6ff;
+  background: rgba(12, 16, 25, 0.78);
+  color: #f4f6ff;
+  border-radius: 999px;
+  padding: 0;
+  font: inherit;
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+}
+
+.music-controls button,
+.music-controls a {
+  border: 1px solid var(--stroke);
+  background: rgba(29, 35, 56, 0.92);
+  color: #edf0ff;
+  border-radius: 999px;
+  padding: 0.25rem 0.56rem;
+  text-decoration: none;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.music-controls input[type="range"] {
+  width: 90px;
+  accent-color: #58a5ff;
+}
+
+#music-status {
+  font-size: 0.76rem;
+  color: #a8b2d0;
+}
+
+.panel {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+}
+
+.panel-head {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.panel-head-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.panel-head p {
+  color: var(--muted);
+}
+
+.panel-head h2,
+.panel-head p {
+  margin: 0;
+}
+
+.social-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.social-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  padding: 0.82rem 0.95rem;
+  background: rgba(26, 30, 48, 0.68);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(111, 149, 255, 0.6);
+  background: rgba(36, 42, 64, 0.82);
+}
+
+.social-link span:last-child {
+  color: var(--muted);
+}
+
+.social-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.social-icon {
+  width: 1.05rem;
+  text-align: center;
+  color: #d7e4ff;
+}
+
+.discord-row {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+}
+
+.discord-dot {
+  width: 0.88rem;
+  height: 0.88rem;
+  border-radius: 999px;
+  display: inline-block;
+  box-shadow: 0 0 0 4px rgba(39, 28, 18, 0.07);
+}
+
+.discord-dot.online {
+  background: var(--ok);
+}
+
+.discord-dot.idle {
+  background: var(--idle);
+}
+
+.discord-dot.dnd {
+  background: var(--dnd);
+}
+
+.discord-dot.offline {
+  background: var(--off);
+}
+
+.discord-name {
+  font-weight: 700;
+  color: #d6ddf3;
+}
+
+.discord-status,
+.discord-activity {
+  color: var(--muted);
+}
+
+.discord-link {
+  width: fit-content;
+  text-decoration: none;
+  color: #f3f8ff;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: linear-gradient(130deg, #2442a7, #2f73de);
+  border-radius: 12px;
+  padding: 0.68rem 1rem;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(16px);
+  }
+}
+
+@media (max-width: 900px) {
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-card,
+  .panel,
+  .enter-card {
+    border-radius: 20px;
+  }
+
+  .page {
+    width: calc(100% - 1rem);
+    margin: 1rem auto;
+  }
+
+  .music-controls {
+    left: 1rem;
+    right: 1rem;
+    top: 4rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    border-radius: 14px;
+  }
+
+  .back-intro-button {
+    top: 8.6rem;
+  }
+}

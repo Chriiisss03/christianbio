@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christian Bio</title>
+  <meta name="description" content="Personal bio page with social links, Discord status, and background music." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="shortcut icon" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="grid"></span>
+  </div>
+
+  <p class="view-counter" id="view-counter" aria-live="polite">
+    <span class="eye" aria-hidden="true">&#128065;</span>
+    <span id="view-count-number">--</span>
+  </p>
+
+  <div class="music-controls" id="music-controls" aria-label="Background music controls">
+    <button id="music-play-pause" type="button">Play</button>
+    <button id="music-reset" type="button">Reset</button>
+    <label for="music-volume">Vol</label>
+    <input id="music-volume" type="range" min="0" max="100" value="40" />
+    <a id="music-open-spotify" href="https://open.spotify.com/track/5Aq4XQsU1SjFdx0diILEhl?si=036579c0c6244b5c" target="_blank" rel="noopener noreferrer">Spotify</a>
+    <span id="music-status">Loading...</span>
+  </div>
+
+  <button id="back-to-intro" class="back-intro-button" type="button" aria-label="Back to intro">
+    <span aria-hidden="true">&larr;</span>
+  </button>
+
+  <audio id="bg-audio" loop preload="auto">
+    <source id="bg-audio-source" src="assets/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div id="enter-overlay" class="enter-overlay" role="dialog" aria-modal="true">
+    <p class="enter-message">
+      <span id="intro-typed-text" aria-live="polite"></span><span class="enter-cursor">_</span>
+    </p>
+  </div>
+
+  <main class="page" id="main-content" aria-hidden="true">
+    <section class="profile-card">
+      <div class="identity-row">
+        <img id="avatar" class="avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=320&q=80&auto=format&fit=crop" alt="Profile avatar" />
+        <div class="identity-text">
+          <h1 id="display-name">Christian</h1>
+          <p class="location" id="location">Philippines</p>
+          <div class="discord-inline">
+            <span id="discord-dot" class="discord-dot offline" aria-hidden="true"></span>
+            <p id="discord-status" class="discord-status">Offline</p>
+          </div>
+          <p id="discord-name" class="discord-name">Discord user</p>
+        </div>
+      </div>
+
+      <div class="terminal-box">
+        <p class="terminal-head">root@chriiiisss03:/home/$</p>
+        <p class="typed-line">
+          <span id="typed-text" aria-live="polite"></span>
+          <span class="typed-cursor" aria-hidden="true">_</span>
+        </p>
+      </div>
+
+      <p class="bio" id="bio-text">Hi there! I&apos;m Christian, a simple human being.</p>
+    </section>
+
+    <section class="panel">
+      <div id="social-links" class="social-grid"></div>
+    </section>
+
+    <section class="panel discord-panel">
+      <div class="panel-head">
+        <h2>Discord</h2>
+      </div>
+      <p id="discord-activity" class="discord-activity">No active session.</p>
+      <a id="discord-link" class="discord-link" href="#" target="_blank" rel="noopener noreferrer">Open Discord Profile</a>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
