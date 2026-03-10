@@ -47,6 +47,7 @@ const el = {
   discordLink: document.getElementById("discord-link"),
   viewCountNumber: document.getElementById("view-count-number"),
   musicPlayPause: document.getElementById("music-play-pause"),
+  musicToggle: document.getElementById("music-toggle"),
   musicReset: document.getElementById("music-reset"),
   musicVolume: document.getElementById("music-volume"),
   musicStatus: document.getElementById("music-status"),
@@ -360,6 +361,29 @@ function setupMusicControlEvents() {
   if (!el.bgAudio) {
     el.musicStatus.textContent = "Music player unavailable.";
     return;
+  }
+
+  if (el.musicToggle) {
+    const setMusicMinimized = (isMinimized) => {
+      const controls = document.getElementById("music-controls");
+      if (!controls) {
+        return;
+      }
+      controls.classList.toggle("minimized", isMinimized);
+      el.musicToggle.textContent = isMinimized ? "+" : "-";
+      el.musicToggle.setAttribute("aria-label", isMinimized ? "Expand music controls" : "Minimize music controls");
+    };
+
+    // Keep music controls compact on mobile so they don't block the avatar.
+    if (window.matchMedia("(max-width: 600px)").matches) {
+      setMusicMinimized(true);
+    }
+
+    el.musicToggle.addEventListener("click", () => {
+      const controls = document.getElementById("music-controls");
+      const isMinimized = !controls.classList.contains("minimized");
+      setMusicMinimized(isMinimized);
+    });
   }
 
   el.musicPlayPause.addEventListener("click", async () => {

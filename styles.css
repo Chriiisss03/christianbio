@@ -254,6 +254,18 @@ p {
   color: var(--muted);
 }
 
+.music-controls.minimized {
+  width: 44px;
+  height: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.music-controls.minimized > *:not(#music-toggle) {
+  display: none;
+}
+
 .back-intro-button {
   position: fixed;
   top: 7rem;
@@ -286,6 +298,12 @@ p {
   font: inherit;
   font-size: 0.82rem;
   cursor: pointer;
+}
+
+#music-toggle {
+  min-width: 28px;
+  padding: 0.1rem 0.45rem;
+  font-weight: 700;
 }
 
 .music-controls input[type="range"] {
