@@ -111,10 +111,12 @@ p {
 
 .page {
   width: min(680px, calc(100% - 1.4rem));
-  margin: 5.5rem auto 1.2rem;
+  margin: 1rem auto;
+  min-height: calc(100vh - 2rem);
   display: grid;
   gap: 0.85rem;
   grid-template-columns: 1fr;
+  align-content: center;
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.5s ease, transform 0.5s ease;
@@ -228,7 +230,7 @@ p {
   font-weight: 700;
   position: fixed;
   top: 1rem;
-  left: 1rem;
+  right: 1rem;
   z-index: 15;
   backdrop-filter: blur(4px);
 }
@@ -240,8 +242,8 @@ p {
 
 .music-controls {
   position: fixed;
-  top: 3.8rem;
-  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
   z-index: 16;
   display: inline-flex;
   align-items: center;
@@ -268,21 +270,21 @@ p {
 
 .back-intro-button {
   position: fixed;
-  top: 7rem;
+  top: 1rem;
   left: 1rem;
   z-index: 16;
-  width: 46px;
-  height: 46px;
-  border: 2px solid #f4f6ff;
-  background: rgba(12, 16, 25, 0.78);
-  color: #f4f6ff;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(244, 246, 255, 0.6);
+  background: rgba(12, 16, 25, 0.28);
+  color: rgba(244, 246, 255, 0.88);
   border-radius: 999px;
   padding: 0;
   font: inherit;
-  font-size: 1.55rem;
+  font-size: 1.1rem;
   line-height: 1;
   cursor: pointer;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(2px);
   display: grid;
   place-items: center;
 }
@@ -461,19 +463,22 @@ p {
 
   .page {
     width: calc(100% - 1rem);
-    margin: 1rem auto;
+    margin: 0.75rem auto;
+    min-height: calc(100vh - 1.5rem);
   }
 
   .music-controls {
-    left: 1rem;
-    right: 1rem;
-    top: 4rem;
-    justify-content: center;
+    right: 0.8rem;
+    bottom: 0.8rem;
+    left: auto;
+    top: auto;
+    justify-content: flex-end;
     flex-wrap: wrap;
     border-radius: 14px;
+    max-width: calc(100vw - 1.6rem);
   }
 
   .back-intro-button {
-    top: 8.6rem;
+    top: 1rem;
   }
 }
